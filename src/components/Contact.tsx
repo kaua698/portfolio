@@ -81,14 +81,16 @@ export function Contact() {
               E-MAIL →
             </a>
           ) : null}
-          <a
-            href={profile.cv}
-            className={`btn ${profile.email ? 'btn--ghost' : 'btn--signal'} magnetic`}
-            download="Curriculo-Kaua-Borba.pdf"
-            data-cursor="PDF"
-          >
-            CURRÍCULO ↓
-          </a>
+          {profile.cv ? (
+            <a
+              href={profile.cv}
+              className={`btn ${profile.email ? 'btn--ghost' : 'btn--signal'} magnetic`}
+              download="Curriculo-Kaua-Borba.pdf"
+              data-cursor="PDF"
+            >
+              CURRÍCULO ↓
+            </a>
+          ) : null}
           <a href={profile.github} className="btn btn--ghost magnetic" target="_blank" rel="noreferrer" data-cursor="SOURCE">
             GITHUB ↗
           </a>

@@ -115,7 +115,7 @@ export function BuildLog() {
       </ol>
 
       <p className="build__team mono muted" data-reveal>
-        EM EQUIPE: {teamProjects.join(' · ')}
+        TAMBÉM EM EQUIPE: {teamProjects.join(' · ')}
       </p>
 
       <CaseDialog project={open} onClose={() => setOpen(null)} />
