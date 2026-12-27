@@ -1,14 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 
-import type { Project } from '../data/projects';
+import { projects, type Project } from '../data/projects';
 import { gsap, lockScroll, prefersReducedMotion, SCRAMBLE_CHARS } from '../lib/motion';
+import { ProjectPreview } from './ProjectPreview';
 
-type Props = { project: Project | null; onClose: () => void };
+type Props = { project: Project | null; onOpen: (p: Project) => void; onClose: () => void };
+
+const isPhone = (p: Project, src: string) => p.kind === 'mobile' || src.includes('mobile');
 
 // Case do projeto em tela cheia. Abre como "acesso a arquivo": cortina vermelha,
 // cabeçalho que decodifica e as telas entrando uma depois da outra.
 // Usa <dialog> nativo: foco preso dentro, Esc fecha e o foco volta para o botão de origem.
-export function CaseDialog({ project, onClose }: Props) {
+export function CaseDialog({ project, onOpen, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [shown, setShown] = useState<Project | null>(null);
   const closing = useRef(false);
@@ -18,7 +21,7 @@ export function CaseDialog({ project, onClose }: Props) {
     if (!el || !project) return;
     setShown(project);
     closing.current = false;
-    el.showModal();
+    if (!el.open) el.showModal();
     lockScroll(true);
   }, [project]);
 
@@ -31,18 +34,18 @@ export function CaseDialog({ project, onClose }: Props) {
         .fromTo('.case__wipe', { scaleY: 0, transformOrigin: 'bottom' }, { scaleY: 1, duration: 0.45, ease: 'expo.in' })
         .set('.case__panel', { opacity: 1 })
         .to('.case__wipe', { scaleY: 0, transformOrigin: 'top', duration: 0.55, ease: 'expo.out' })
-        .set('.case__status', { textContent: `ACCESSING FILE ${shown.id}…` }, '-=0.5')
+        .set('.case__status', { textContent: `ABRINDO FILE ${shown.id}…` }, '-=0.5')
         .to(
           '.case__status',
           {
-            scrambleText: { text: `FILE ${shown.id} · ACCESS GRANTED`, chars: SCRAMBLE_CHARS, speed: 0.6 },
+            scrambleText: { text: `FILE ${shown.id} · ACESSO LIBERADO`, chars: SCRAMBLE_CHARS, speed: 0.6 },
             duration: 0.9,
           },
           '-=0.2',
         )
         .from('.case__title', { yPercent: 100, opacity: 0, duration: 0.7 }, '-=0.6')
         .from('.case__fade', { y: 24, opacity: 0, duration: 0.6, stagger: 0.06 }, '-=0.45')
-        .from('.case__shot', { y: 60, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'expo.out' }, '-=0.5');
+        .from('.case__dev', { y: 60, opacity: 0, duration: 0.8, ease: 'expo.out' }, '-=0.5');
     }, el);
     return () => ctx.revert();
   }, [shown]);
@@ -68,6 +71,18 @@ export function CaseDialog({ project, onClose }: Props) {
       .set(dialog.current.querySelector('.case__panel'), { opacity: 0 });
   };
 
+  const next = shown ? projects[(projects.indexOf(shown) + 1) % projects.length] : null;
+  const chapters = shown
+    ? ([
+        ['PROBLEMA', shown.why],
+        ['SOLUÇÃO', shown.what],
+        [shown.team ? 'MINHA PARTE' : 'DECISÃO TÉCNICA', shown.how],
+        ['RESULTADO', shown.result],
+      ] as const)
+    : [];
+  // No topo já aparecem a primeira tela web e a versão celular; aqui entram as que faltam
+  const gallery = shown ? (shown.kind === 'mobile' ? shown.shots : shown.shots.slice(1).filter((s) => !isPhone(shown, s.src))) : [];
+
   return (
     <dialog
       ref={dialog}
@@ -83,57 +98,81 @@ export function CaseDialog({ project, onClose }: Props) {
     >
       <span className="case__wipe" aria-hidden="true" />
       {shown ? (
-        <div className="case__panel" data-lenis-prevent>
+        <div key={shown.id} className="case__panel" data-lenis-prevent>
           <div className="case__top container">
-            <p className="case__status mono signal">FILE {shown.id} · ACCESS GRANTED</p>
+            <p className="case__status mono signal">FILE {shown.id} · ACESSO LIBERADO</p>
             <button type="button" className="case__close mono" onClick={close} data-cursor="CLOSE" autoFocus>
               FECHAR ✕
             </button>
           </div>
-          <div className="container case__body">
-            <div className="case__mask">
-              <h2 id="case-title" className="case__title display">
-                {shown.name}
-              </h2>
-            </div>
-            <p className="case__purpose case__fade">{shown.purpose}</p>
-            <dl className="case__facts case__fade">
-              {(
-                [
-                  ['WHAT', shown.what],
-                  ['WHY', shown.why],
-                  ['HOW', shown.how],
-                  ['RESULT', shown.result],
-                ] as const
-              ).map(([k, v]) => (
-                <div key={k}>
-                  <dt className="mono signal">{k}</dt>
-                  <dd>{v}</dd>
+          <div className="case__hero">
+            <div className="container">
+              <div className="case__mask">
+                <h2
+                  id="case-title"
+                  className="case__title display"
+                  style={{ '--chars': shown.name.length } as React.CSSProperties}
+                >
+                  {shown.name}
+                </h2>
+              </div>
+              <div className="case__lead case__fade">
+                <p className="case__purpose">{shown.purpose}</p>
+                <div className="case__actions">
+                  {shown.links.map((l, i) => (
+                    <a
+                      key={l.href}
+                      href={l.href}
+                      className={`btn ${i ? 'btn--ghost' : 'btn--signal'}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-cursor={l.label}
+                    >
+                      {l.label === 'SITE' ? 'ABRIR O SITE' : 'VER CÓDIGO'} ↗
+                    </a>
+                  ))}
+                  {shown.restricted ? <span className="tag-restricted mono">CÓDIGO PRIVADO · TELAS SOB PEDIDO</span> : null}
                 </div>
-              ))}
-            </dl>
-            <p className="mono muted case__fade">{shown.stack.join(' / ').toUpperCase()}</p>
-            <div className="project__links mono case__fade">
-              {shown.links.map((l) => (
-                <a key={l.href} href={l.href} target="_blank" rel="noreferrer" data-cursor="SOURCE">
-                  {l.label} ↗
-                </a>
-              ))}
-              {shown.restricted ? (
-                <span className="tag-restricted">CÓDIGO PRIVADO · TELAS SOB PEDIDO</span>
-              ) : null}
+              </div>
+              <div className={`devices case__dev case__dev--${shown.kind}`}>
+                <ProjectPreview project={shown} />
+              </div>
             </div>
           </div>
-          <ul className="case__gallery" aria-label={`Telas de ${shown.name}`}>
-            {shown.shots.map((s, i) => (
-              <li key={s.src} className={`case__shot${s.src.includes('mobile') || shown.kind === 'mobile' ? ' is-phone' : ''}`}>
-                <img src={s.src} alt={s.alt} loading="lazy" decoding="async" />
-                <span className="mono muted">
-                  {String(i + 1).padStart(2, '0')} · {s.alt}
-                </span>
-              </li>
+          <div className="container case__body">
+            {chapters.map(([label, text], i) => (
+              <Fragment key={label}>
+                <section className="chapter">
+                  <span className="chapter__n display" aria-hidden="true">
+                    0{i + 1}
+                  </span>
+                  <div>
+                    <h3 className="mono signal">{label}</h3>
+                    <p>{text}</p>
+                  </div>
+                </section>
+                {i === 1 ? (
+                  <ul className={`case__gallery case__gallery--${shown.kind}`} aria-label={`Telas de ${shown.name}`}>
+                    {gallery.map((s) => (
+                      <li key={s.src} className="case__shot">
+                        <img src={s.src} alt="" loading="lazy" decoding="async" />
+                        <span className="mono muted">{s.alt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </Fragment>
             ))}
-          </ul>
+            <p className="case__meta mono muted">
+              {shown.role} · {shown.stack.join(' / ').toUpperCase()}
+            </p>
+          </div>
+          {next ? (
+            <button type="button" className="case__next container" onClick={() => onOpen(next)} data-cursor="ABRIR">
+              <span className="mono signal">PRÓXIMO ARQUIVO · {next.id}</span>
+              <span className="display">{next.name} →</span>
+            </button>
+          ) : null}
         </div>
       ) : null}
     </dialog>

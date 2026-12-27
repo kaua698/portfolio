@@ -7,14 +7,6 @@ import { Spiral } from './Spiral';
 
 type Props = { ready: boolean };
 
-const STATUS = [
-  ['MODE', 'PORTFOLIO'],
-  ['STATE', 'ONLINE'],
-  ['BUILD', '2026.10'],
-  ['PROJECTS', `${String(projects.length).padStart(2, '0')} ARQUIVADOS`],
-  ['SIGNAL', 'STABLE'],
-];
-
 export function Hero({ ready }: Props) {
   const root = useRef<HTMLElement>(null);
 
@@ -38,15 +30,9 @@ export function Hero({ ready }: Props) {
           .from('.hero__role', { yPercent: 100, opacity: 0, duration: 0.8 }, 0.45)
           .from('.hero__tagline', { y: 18, opacity: 0, duration: 0.8 }, 0.6)
           .from('.hero__actions > *', { y: 18, opacity: 0, duration: 0.6, stagger: 0.08 }, 0.75)
-          .from('.status', { clipPath: 'inset(0 0 100% 0)', duration: 0.9, ease: 'expo.inOut' }, 0.7)
-          .to(
-            '.status__value',
-            { scrambleText: { text: '{original}', chars: SCRAMBLE_CHARS, speed: 0.5 }, duration: 0.9, stagger: 0.08 },
-            1,
-          )
           .from('.hero__scroll', { opacity: 0, duration: 0.6 }, 1.2);
 
-        // A seta do "scroll to enter" desce e volta
+        // A seta do "role para entrar" desce e volta
         gsap.to('.hero__arrow', { y: 6, duration: 0.8, repeat: -1, yoyo: true, ease: 'sine.inOut' });
       });
       return () => mm.revert();
@@ -90,21 +76,10 @@ export function Hero({ ready }: Props) {
         <div className="hero__bottom">
           <p className="hero__scroll mono">
             <span>
-              SCROLL TO ENTER <span className="hero__arrow">↓</span>
+              ROLE PARA ENTRAR <span className="hero__arrow">↓</span>
             </span>
             <span className="muted">ARQUIVO 01 DE {String(projects.length).padStart(2, '0')}</span>
           </p>
-          <div className="status mono">
-            <p className="status__title signal">SYSTEM STATUS</p>
-            <dl>
-              {STATUS.map(([k, v]) => (
-                <div key={k} className="status__row">
-                  <dt>{k}</dt>
-                  <dd className="status__value">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
         </div>
       </div>
     </section>

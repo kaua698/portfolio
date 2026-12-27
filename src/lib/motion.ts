@@ -15,6 +15,9 @@ export { gsap, ScrollTrigger, SplitText, useGSAP };
 export const MOTION = '(prefers-reduced-motion: no-preference)';
 export const DESKTOP = '(hover: hover) and (pointer: fine)';
 
+// Altura e largura em que as cenas dos projetos grudam e se empilham (a mesma condição está no global.css)
+export const STACKED = '(min-width: 861px) and (min-height: 634px)';
+
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

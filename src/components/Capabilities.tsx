@@ -23,6 +23,9 @@ export function Capabilities() {
               </span>
               <span className="caps__tech display">{c.tech}</span>
               <span className="caps__text">{c.text}</span>
+              <span className="caps__seen mono">
+                <span className="muted">VISTO EM</span> {c.seen}
+              </span>
             </li>
           ))}
         </ul>

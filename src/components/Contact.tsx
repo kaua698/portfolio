@@ -73,7 +73,7 @@ export function Contact() {
           LET&apos;S BUILD.
         </h2>
         <p className="lead" data-reveal>
-          Aberto a estágio e a projetos. Respondo rápido.
+          Procuro estágio em desenvolvimento, em web ou mobile. Fale comigo pelo LinkedIn.
         </p>
         <div className="contact__actions" data-reveal>
           {profile.email ? (
@@ -91,11 +91,11 @@ export function Contact() {
               CURRÍCULO ↓
             </a>
           ) : null}
+          <a href={profile.linkedin} className="btn btn--signal magnetic" target="_blank" rel="noreferrer" data-cursor="OPEN">
+            LINKEDIN ↗
+          </a>
           <a href={profile.github} className="btn btn--ghost magnetic" target="_blank" rel="noreferrer" data-cursor="SOURCE">
             GITHUB ↗
-          </a>
-          <a href={profile.linkedin} className="btn btn--ghost magnetic" target="_blank" rel="noreferrer" data-cursor="OPEN">
-            LINKEDIN ↗
           </a>
         </div>
       </div>
