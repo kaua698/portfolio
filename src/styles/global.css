@@ -1,16 +1,23 @@
 /* ===== Identidade (troque aqui para mudar o visual inteiro) ===== */
 :root {
-  --bg: #050505;
-  --surface: #0b0b0b;
-  --surface-2: #151515;
-  --line: #2a2a2a;
-  --red-deep: #7e131c;
-  --red: #e02a36;
+  /* light-dark(claro, escuro): segue o sistema, ou o tema escolhido no cabeçalho */
+  color-scheme: light dark;
+  --bg: light-dark(#f5f3f0, #050505);
+  --surface: light-dark(#ffffff, #0b0b0b);
+  --surface-2: light-dark(#eae6e1, #151515);
+  --line: light-dark(#d2ccc5, #2a2a2a);
+  --line-soft: light-dark(#e2ddd7, #1c1c1c);
+  --spiral: light-dark(#8f8882, #6a6a6a);
+  --red-deep: light-dark(#a81a26, #7e131c);
+  --red: light-dark(#c91d2a, #e02a36);
+  /* fundo das cenas dos projetos: brilho no centro e transição até o --bg */
+  --glow: light-dark(#f3d3d3, #210a0e);
+  --glow-2: light-dark(#f5eae7, #0a0707);
   /* vermelho para texto pequeno: 4,5:1 ou mais sobre o fundo */
-  --red-text: #ea5a63;
-  --text: #f2f2f2;
-  --text-2: #c4c4c4;
-  --muted: #8c8c8c;
+  --red-text: light-dark(#b31a26, #ea5a63);
+  --text: light-dark(#141212, #f2f2f2);
+  --text-2: light-dark(#3f3a37, #c4c4c4);
+  --muted: light-dark(#69625d, #8c8c8c);
 
   --font-display: 'Anton', 'Impact', sans-serif;
   --font-body: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
@@ -18,6 +25,11 @@
 
   --header-h: 64px;
   --gutter: clamp(16px, 4vw, 48px);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
   color-scheme: dark;
 }
 
@@ -167,8 +179,8 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(#ffffff07 1px, transparent 1px),
-    linear-gradient(90deg, #ffffff07 1px, transparent 1px);
+    linear-gradient(light-dark(#0000000a, #ffffff07) 1px, transparent 1px),
+    linear-gradient(90deg, light-dark(#0000000a, #ffffff07) 1px, transparent 1px);
   background-size: 80px 80px;
 }
 #root {
@@ -355,7 +367,7 @@ body::before {
   position: fixed;
   inset: 0 0 auto;
   z-index: 100;
-  background: #050505d9;
+  background: light-dark(#f5f3f0d9, #050505d9);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
@@ -402,6 +414,18 @@ body::before {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+.header__theme {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.header__theme:hover {
+  color: var(--text);
+}
 .header__toggle {
   display: none;
   min-height: 44px;
@@ -423,6 +447,10 @@ body::before {
 @media (max-width: 960px) {
   .header__rec {
     display: none;
+  }
+  .header__theme {
+    margin-left: auto;
+    color: var(--text);
   }
   .header__toggle {
     display: block;
@@ -706,7 +734,7 @@ body::before {
   line-height: 1;
   white-space: nowrap;
   color: transparent;
-  -webkit-text-stroke: 1px #5a5a5a;
+  -webkit-text-stroke: 1px light-dark(#9a938d, #5a5a5a);
 }
 .marquee__group span:nth-child(4n + 1) {
   color: var(--text);
@@ -751,8 +779,8 @@ body::before {
     scale: 1.035 !important;
     background: var(--surface);
     box-shadow:
-      0 0 0 1px #3a3a3a,
-      0 22px 44px -12px rgba(0, 0, 0, 0.9);
+      0 0 0 1px light-dark(#b8b1aa, #3a3a3a),
+      0 22px 44px -12px light-dark(#0004, #000000e6);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -814,10 +842,10 @@ body::before {
   height: var(--scene-h);
   overflow: hidden;
   border-top: 1px solid var(--line);
-  background: radial-gradient(ellipse at 68% 55%, #210a0e 0%, #0a0707 48%, var(--bg) 75%);
+  background: radial-gradient(ellipse at 68% 55%, var(--glow) 0%, var(--glow-2) 48%, var(--bg) 75%);
 }
 .scene--alt {
-  background: radial-gradient(ellipse at 32% 55%, #210a0e 0%, #0a0707 48%, var(--bg) 75%);
+  background: radial-gradient(ellipse at 32% 55%, var(--glow) 0%, var(--glow-2) 48%, var(--bg) 75%);
 }
 @media (min-width: 861px) and (min-height: 634px) {
   .scene {
@@ -833,7 +861,7 @@ body::before {
   font-size: clamp(120px, 21vw, 310px);
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1px #4a1a20;
+  -webkit-text-stroke: 1px light-dark(#dfa9ab, #4a1a20);
   pointer-events: none;
 }
 .scene__in {
@@ -944,7 +972,7 @@ body::before {
   display: block;
   overflow: hidden;
   background: #000;
-  box-shadow: 0 30px 60px #000a;
+  box-shadow: 0 30px 60px light-dark(#0004, #000a);
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .phone {
@@ -1139,7 +1167,7 @@ body::before {
   justify-content: space-between;
   gap: 16px;
   height: var(--header-h);
-  background: #050505e6;
+  background: light-dark(#f5f3f0e6, #050505e6);
   border-bottom: 1px solid var(--line);
 }
 .case__close {
@@ -1156,7 +1184,7 @@ body::before {
 }
 .case__hero {
   padding-top: 32px;
-  background: radial-gradient(ellipse at 50% 70%, #260b10 0%, #0a0707 50%, var(--bg) 78%);
+  background: radial-gradient(ellipse at 50% 70%, light-dark(#f3d3d3, #260b10) 0%, var(--glow-2) 50%, var(--bg) 78%);
 }
 .case__mask {
   overflow: hidden;
@@ -1306,7 +1334,7 @@ body::before {
   height: auto;
   aspect-ratio: 1;
   translate: -50% 0;
-  color: #262626;
+  color: light-dark(#ddd7d0, #262626);
   pointer-events: none;
 }
 .contact__spiral path {

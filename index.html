@@ -9,6 +9,13 @@
     <meta property="og:title" content="Kauã · Desenvolvedor web e mobile" />
     <meta property="og:description" content="Plannio, HarvestPoint, Vise e outros projetos." />
     <meta property="og:type" content="website" />
+    <script>
+      // Antes do CSS, para não piscar no tema errado (chave igual à de src/lib/theme.ts)
+      try {
+        const t = localStorage.getItem('kaua:theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   </head>
   <body>

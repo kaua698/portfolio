@@ -178,22 +178,22 @@ export function Spiral({ start }: Props) {
             </defs>
             <path className="spiral__sweep" d="M400 400 L792 400 A392 392 0 0 0 739 204 Z" fill="url(#sweep)" />
             <g className="spiral__spin">
-              <path className="spiral__path" d={PATH} stroke="#6A6A6A" strokeWidth="1.2" />
-              <circle className="spiral__end" cx="780" cy="400" r="5" fill="#E02A36" />
+              <path className="spiral__path" d={PATH} stroke="var(--spiral)" strokeWidth="1.2" />
+              <circle className="spiral__end" cx="780" cy="400" r="5" fill="var(--red)" />
             </g>
-            <circle className="spiral__ring" cx="400" cy="400" r="392" stroke="#2A2A2A" />
-            <circle className="spiral__ring" cx="400" cy="400" r="300" stroke="#1C1C1C" strokeDasharray="2 10" />
-            <path className="spiral__tick" d="M400 0 V40" stroke="#7E131C" strokeWidth="2" />
-            <path className="spiral__tick" d="M800 400 H760" stroke="#7E131C" strokeWidth="2" />
-            <path className="spiral__tick" d="M400 800 V760" stroke="#7E131C" strokeWidth="2" />
-            <path className="spiral__tick" d="M0 400 H40" stroke="#7E131C" strokeWidth="2" />
+            <circle className="spiral__ring" cx="400" cy="400" r="392" stroke="var(--line)" />
+            <circle className="spiral__ring" cx="400" cy="400" r="300" stroke="var(--line-soft)" strokeDasharray="2 10" />
+            <path className="spiral__tick" d="M400 0 V40" stroke="var(--red-deep)" strokeWidth="2" />
+            <path className="spiral__tick" d="M800 400 H760" stroke="var(--red-deep)" strokeWidth="2" />
+            <path className="spiral__tick" d="M400 800 V760" stroke="var(--red-deep)" strokeWidth="2" />
+            <path className="spiral__tick" d="M0 400 H40" stroke="var(--red-deep)" strokeWidth="2" />
             <g className="eye">
               <g className="eye__rim">
-                <circle cx="400" cy="400" r="104" fill="#050505" />
-                <circle cx="400" cy="400" r="104" stroke="#2A2A2A" strokeDasharray="3 7" />
+                <circle cx="400" cy="400" r="104" fill="var(--bg)" />
+                <circle cx="400" cy="400" r="104" stroke="var(--line)" strokeDasharray="3 7" />
               </g>
               <g className="eye__ball">
-                <path d={EYE} fill="#0B0B0B" />
+                <path d={EYE} fill="var(--surface)" />
                 <g clipPath="url(#eye-clip)">
                   <g className="eye__iris">
                     <circle cx="400" cy="400" r="30" fill="url(#iris)" stroke="#E02A36" strokeWidth="1.5" />
@@ -202,7 +202,7 @@ export function Spiral({ start }: Props) {
                     <circle cx="392" cy="391" r="3" fill="#F2F2F2" opacity="0.85" />
                   </g>
                 </g>
-                <path d={EYE} stroke="#F2F2F2" strokeWidth="1.6" strokeLinejoin="round" />
+                <path d={EYE} stroke="var(--text)" strokeWidth="1.6" strokeLinejoin="round" />
               </g>
             </g>
           </svg>
