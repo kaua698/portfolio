@@ -44,7 +44,7 @@ export const projects: Project[] = [
       { label: 'CÓDIGO', href: 'https://github.com/kaua698/plannio' },
     ],
     shots: [
-      { src: img('plannio-hoje.webp'), alt: 'Tela Hoje com a próxima atividade, a rotina do dia e a sequência' },
+      { src: img('plannio-hoje.webp'), alt: 'Tela Hoje com a atividade de agora, a rotina do dia, as prioridades e a sequência' },
       { src: img('plannio-semana.webp'), alt: 'Semana com as atividades por horário e o cumprido de cada dia' },
       { src: img('plannio-mobile.webp'), alt: 'Tela Hoje no celular' },
     ],
