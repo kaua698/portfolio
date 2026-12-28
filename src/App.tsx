@@ -26,7 +26,8 @@ function shouldShowIntro() {
 
 export default function App() {
   const [intro, setIntro] = useState(shouldShowIntro);
-  const ready = !intro;
+  // O hero começa a se montar quando a cortina sobe, não depois que ela sai
+  const [ready, setReady] = useState(!intro);
 
   useEffect(() => startSmoothScroll(), []);
 
@@ -49,7 +50,7 @@ export default function App() {
       <a href="#build" className="skip-link">
         Pular para os projetos
       </a>
-      {intro ? <Preloader onDone={finishIntro} /> : null}
+      {intro ? <Preloader onReveal={() => setReady(true)} onDone={finishIntro} /> : null}
       <Cursor />
       <div className="grain" aria-hidden="true" />
       <Header />

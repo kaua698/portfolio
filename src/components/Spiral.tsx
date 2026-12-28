@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 
-import { DESKTOP, gsap, MOTION, useGSAP } from '../lib/motion';
+import { DESKTOP, gsap, MOTION, ScrollTrigger, useGSAP } from '../lib/motion';
 import { spiralPath } from '../lib/spiral';
 
 const PATH = spiralPath();
@@ -27,6 +27,8 @@ export function Spiral({ start }: Props) {
   useGSAP(
     () => {
       if (!start) return;
+      // Os seletores aqui só enxergam dentro da lente; a seção que ela acompanha fica fora
+      const hero = root.current?.closest('.hero');
       const mm = gsap.matchMedia();
 
       mm.add(MOTION, () => {
@@ -41,12 +43,19 @@ export function Spiral({ start }: Props) {
           .from('.eye__ball', { scaleY: 0, svgOrigin: '400 400', duration: 0.5, ease: 'power2.out' }, 2.1);
 
         // Piscada a cada 4 segundos (fecha rápido, abre um pouco mais devagar)
-        gsap
+        const blink = gsap
           .timeline({ repeat: -1, repeatDelay: 4, delay: 3 })
           .to('.eye__ball', { scaleY: 0.06, svgOrigin: '400 400', duration: 0.09, ease: 'power2.in' })
           .to('.eye__ball', { scaleY: 1, svgOrigin: '400 400', duration: 0.16, ease: 'power2.out' });
 
-        gsap.to('.spiral__spin', { rotation: 360, svgOrigin: '400 400', duration: 160, repeat: -1, ease: 'none' });
+        const spin = gsap.to('.spiral__spin', { rotation: 360, svgOrigin: '400 400', duration: 160, repeat: -1, ease: 'none' });
+        // Fora da tela, o giro e a piscada param
+        ScrollTrigger.create({
+          trigger: hero,
+          start: 'top bottom',
+          end: 'bottom top',
+          onToggle: ({ isActive }) => [blink, spin].forEach((t) => t.paused(!isActive)),
+        });
 
         // Ao rolar: a lente aproxima e some aos poucos
         // O olho gira ao contrário da lente para continuar na horizontal
@@ -54,7 +63,7 @@ export function Spiral({ start }: Props) {
           rotation: 40,
           svgOrigin: '400 400',
           ease: 'none',
-          scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 0.8 },
+          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.8 },
         });
 
         gsap.to('.spiral__zoom', {
@@ -63,7 +72,7 @@ export function Spiral({ start }: Props) {
           opacity: 0.25,
           ease: 'none',
           scrollTrigger: {
-            trigger: '#hero',
+            trigger: hero,
             start: 'top top',
             end: 'bottom top',
             scrub: 0.8,
@@ -135,7 +144,7 @@ export function Spiral({ start }: Props) {
         const glance = calm
           ? null
           : gsap.delayedCall(2.4, function repeat() {
-              if (performance.now() - lastMove > 3000) {
+              if (performance.now() - lastMove > 3000 && window.scrollY < window.innerHeight) {
                 const a = Math.random() * Math.PI * 2;
                 const r = 0.4 + Math.random() * 0.6;
                 xTo(Math.cos(a) * IRIS_RANGE.x * r);

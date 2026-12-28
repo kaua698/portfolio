@@ -33,6 +33,13 @@
   color-scheme: dark;
 }
 
+/* Troca de tema: a página inteira passa de um tema para o outro, sem corte */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: ease-in-out;
+}
+
 /* ===== Base ===== */
 *,
 *::before,
@@ -1261,19 +1268,23 @@ body::before {
   gap: 32px;
 }
 .case__gallery--mobile {
-  grid-template-columns: repeat(3, minmax(0, 300px));
-  justify-content: space-between;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 }
 .case__shot {
   display: grid;
   gap: 12px;
   align-content: start;
 }
+/* A altura já fica reservada: a página não pula quando a imagem chega */
 .case__shot img {
   width: 100%;
+  aspect-ratio: 1600 / 1000;
+  object-fit: cover;
+  object-position: top;
   border: 1px solid var(--line);
 }
 .case__gallery--mobile img {
+  aspect-ratio: 780 / 1688;
   border: 5px solid #1b1b1b;
   border-radius: 26px;
 }

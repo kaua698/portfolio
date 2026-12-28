@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-Abre em `http://localhost:5173`. Para ver no celular na mesma rede, use o endereço "Network" que aparece no terminal.
+Abre em `http://localhost:5173`. Para ver no celular na mesma rede, rode `npm run dev -- --host` só enquanto testa e use o endereço "Network".
 
 ```bash
 npm run build     # gera a pasta dist/ para publicar
@@ -26,7 +26,7 @@ npm run preview   # serve o build localmente
 |---|---|
 | Nome, textos, e-mail, links, linha do tempo, tecnologias | `src/data/profile.ts` |
 | Projetos do Build Log | `src/data/projects.ts` |
-| Prints dos projetos | `public/projects/` (WebP, 3 por projeto) |
+| Prints dos projetos | `public/projects/` (WebP: 1600×1000 na web, 780×1688 no celular) |
 | Cores e fontes | topo de `src/styles/global.css` (`:root`) |
 
 **Adicionar um projeto:** coloque os prints em `public/projects/` e acrescente um item em `src/data/projects.ts`. A cena e o case se montam sozinhos. Com `secondary: true`, ele vai para "Outros arquivos".

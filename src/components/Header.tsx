@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
-import { gsap, scrollToTarget, useGSAP } from '../lib/motion';
+import { gsap, prefersReducedMotion, scrollToTarget, useGSAP } from '../lib/motion';
 import { chooseTheme, currentTheme, onSystemTheme, paintBrowserBar } from '../lib/theme';
 
 const NAV = [
@@ -26,21 +27,20 @@ export function Header() {
   useEffect(() => onSystemTheme(() => setTheme(currentTheme())), []);
   useEffect(paintBrowserBar, [theme]);
 
-  // Tempo desde que a página abriu, no formato de câmera HH:MM:SS:FF
+  // Tempo desde que a página abriu, no formato de câmera HH:MM:SS:FF.
+  // Não gasta nada quando está escondido (celular) e anda de segundo em segundo com menos movimento.
   useEffect(() => {
     const t0 = performance.now();
-    let raf = 0;
+    const calm = prefersReducedMotion();
     const tick = () => {
+      if (!clock.current?.offsetParent) return;
       const ms = performance.now() - t0;
       const total = Math.floor(ms / 1000);
-      const frames = Math.floor((ms % 1000) / (1000 / 24));
-      if (clock.current) {
-        clock.current.textContent = `${pad(Math.floor(total / 3600))}:${pad(Math.floor(total / 60) % 60)}:${pad(total % 60)}:${pad(frames)}`;
-      }
-      raf = requestAnimationFrame(tick);
+      const frames = calm ? 0 : Math.floor((ms % 1000) / (1000 / 24));
+      clock.current.textContent = `${pad(Math.floor(total / 3600))}:${pad(Math.floor(total / 60) % 60)}:${pad(total % 60)}:${pad(frames)}`;
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    const timer = setInterval(tick, calm ? 1000 : 1000 / 24);
+    return () => clearInterval(timer);
   }, []);
 
   useGSAP(
@@ -91,10 +91,7 @@ export function Header() {
           className="header__theme"
           aria-label={nextTheme === 'light' ? 'Usar tema claro' : 'Usar tema escuro'}
           title={nextTheme === 'light' ? 'Usar tema claro' : 'Usar tema escuro'}
-          onClick={() => {
-            chooseTheme(nextTheme);
-            setTheme(nextTheme);
-          }}
+          onClick={() => chooseTheme(nextTheme, () => flushSync(() => setTheme(nextTheme)))}
         >
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             {nextTheme === 'light' ? (

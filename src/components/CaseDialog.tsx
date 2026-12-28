@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { projects, type Project } from '../data/projects';
 import { gsap, lockScroll, prefersReducedMotion, SCRAMBLE_CHARS } from '../lib/motion';
@@ -19,21 +19,31 @@ export function CaseDialog({ project, onOpen, onClose }: Props) {
   useEffect(() => {
     const el = dialog.current;
     if (!el || !project) return;
-    setShown(project);
     closing.current = false;
     if (!el.open) el.showModal();
     lockScroll(true);
+    if (prefersReducedMotion()) {
+      setShown(project);
+      return;
+    }
+    // A cortina cobre a tela primeiro; o conteúdo só entra (ou troca) atrás dela
+    const cover = gsap.fromTo(
+      el.querySelector('.case__wipe'),
+      { scaleY: 0, transformOrigin: 'bottom' },
+      { scaleY: 1, duration: 0.45, ease: 'expo.in', onComplete: () => setShown(project) },
+    );
+    return () => {
+      cover.kill();
+    };
   }, [project]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = dialog.current;
     if (!el || !shown || prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
       gsap
         .timeline()
-        .fromTo('.case__wipe', { scaleY: 0, transformOrigin: 'bottom' }, { scaleY: 1, duration: 0.45, ease: 'expo.in' })
-        .set('.case__panel', { opacity: 1 })
-        .to('.case__wipe', { scaleY: 0, transformOrigin: 'top', duration: 0.55, ease: 'expo.out' })
+        .fromTo('.case__wipe', { scaleY: 1, transformOrigin: 'top' }, { scaleY: 0, duration: 0.55, ease: 'expo.out' })
         .set('.case__status', { textContent: `ABRINDO FILE ${shown.id}…` }, '-=0.5')
         .to(
           '.case__status',
@@ -61,14 +71,16 @@ export function CaseDialog({ project, onOpen, onClose }: Props) {
     if (closing.current) return;
     closing.current = true;
     if (prefersReducedMotion() || !dialog.current) return finish();
+    const wipe = dialog.current.querySelector('.case__wipe');
+    // Esc com a cortina ainda subindo: nada para esconder atrás dela
+    gsap.killTweensOf(wipe);
+    if (!shown) return finish();
     gsap
       .timeline({ onComplete: finish })
-      .fromTo(
-        dialog.current.querySelector('.case__wipe'),
-        { scaleY: 0, transformOrigin: 'top' },
-        { scaleY: 1, duration: 0.4, ease: 'expo.in' },
-      )
-      .set(dialog.current.querySelector('.case__panel'), { opacity: 0 });
+      .fromTo(wipe, { scaleY: 0, transformOrigin: 'top' }, { scaleY: 1, duration: 0.4, ease: 'expo.in' })
+      .set(dialog.current.querySelector('.case__panel'), { visibility: 'hidden' })
+      // e sai pelo outro lado, em vez de sumir de uma vez
+      .fromTo(wipe, { transformOrigin: 'bottom' }, { scaleY: 0, duration: 0.4, ease: 'expo.out', immediateRender: false });
   };
 
   const next = shown ? projects[(projects.indexOf(shown) + 1) % projects.length] : null;
@@ -101,7 +113,7 @@ export function CaseDialog({ project, onOpen, onClose }: Props) {
         <div key={shown.id} className="case__panel" data-lenis-prevent>
           <div className="case__top container">
             <p className="case__status mono signal">FILE {shown.id} · ACESSO LIBERADO</p>
-            <button type="button" className="case__close mono" onClick={close} data-cursor="CLOSE" autoFocus>
+            <button type="button" className="case__close mono" onClick={close} data-cursor="FECHAR" autoFocus>
               FECHAR ✕
             </button>
           </div>

@@ -33,7 +33,14 @@ export function Hero({ ready }: Props) {
           .from('.hero__scroll', { opacity: 0, duration: 0.6 }, 1.2);
 
         // A seta do "role para entrar" desce e volta
-        gsap.to('.hero__arrow', { y: 6, duration: 0.8, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+        gsap.to('.hero__arrow', {
+          y: 6,
+          duration: 0.8,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', toggleActions: 'play pause resume pause' },
+        });
       });
       return () => mm.revert();
     },
@@ -67,7 +74,7 @@ export function Hero({ ready }: Props) {
             >
               VER PROJETOS →
             </a>
-            <a href={profile.github} className="btn btn--ghost" target="_blank" rel="noreferrer" data-cursor="SOURCE">
+            <a href={profile.github} className="btn btn--ghost" target="_blank" rel="noreferrer" data-cursor="CÓDIGO">
               GITHUB ↗
             </a>
           </div>

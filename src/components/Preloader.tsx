@@ -1,14 +1,15 @@
 import { useRef } from 'react';
 
+import { projects } from '../data/projects';
 import { gsap, SCRAMBLE_CHARS, useGSAP } from '../lib/motion';
 import { SpiralGlyph } from './SpiralGlyph';
 
-type Props = { onDone: () => void };
+type Props = { onReveal: () => void; onDone: () => void };
 
-const LINES = ['INITIALIZING SYSTEM', 'MOUNTING ARCHIVE · 05 FILES', 'CAM 01 · ONLINE'];
+const LINES = ['INITIALIZING SYSTEM', `MOUNTING ARCHIVE · ${String(projects.length).padStart(2, '0')} FILES`, 'CAM 01 · ONLINE'];
 
-// Abertura curta (cerca de 1,6 s): contador até 100%, mensagens de sistema e a cortina subindo.
-export function Preloader({ onDone }: Props) {
+// Abertura curta (cerca de 2,5 s): contador até 100%, mensagens de sistema e a cortina subindo.
+export function Preloader({ onReveal, onDone }: Props) {
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -34,7 +35,8 @@ export function Preloader({ onDone }: Props) {
           0.1,
         )
         .to('.preloader__inner', { opacity: 0, y: -16, duration: 0.3, ease: 'power2.in' }, '+=0.15')
-        .to(root.current, { clipPath: 'inset(0 0 100% 0)', duration: 0.75, ease: 'expo.inOut' }, '-=0.05');
+        .add(onReveal, '-=0.05')
+        .to(root.current, { clipPath: 'inset(0 0 100% 0)', duration: 0.75, ease: 'expo.inOut' }, '<');
     },
     { scope: root },
   );

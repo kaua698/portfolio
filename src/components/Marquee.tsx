@@ -13,12 +13,14 @@ export function Marquee({ items }: Props) {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION, () => {
-        const loop = gsap.to('.marquee__track', { xPercent: -50, duration: 28, ease: 'none', repeat: -1 });
+        const loop = gsap.to('.marquee__track', { xPercent: -50, duration: 28, ease: 'none', repeat: -1, paused: true });
         let resetTimer: ReturnType<typeof setTimeout> | undefined;
         const st = ScrollTrigger.create({
           trigger: root.current,
           start: 'top bottom',
           end: 'bottom top',
+          // Só corre enquanto está na tela
+          onToggle: (self) => loop.paused(!self.isActive),
           onUpdate: (self) => {
             const boost = gsap.utils.clamp(-6, 6, self.getVelocity() / 300);
             gsap.to(loop, { timeScale: boost === 0 ? 1 : boost, duration: 0.3, overwrite: true });

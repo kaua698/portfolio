@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 
 import { DESKTOP, gsap, prefersReducedMotion } from '../lib/motion';
 
-// Cursor de mira, só em desktop. Sobre elementos com data-cursor mostra a ação (VIEW, SOURCE...).
+// Cursor de mira, só em desktop. Sobre elementos com data-cursor mostra a ação (ABRIR, CÓDIGO...).
 // O cursor do sistema continua visível: este é só um reforço visual.
 export function Cursor() {
   const ring = useRef<HTMLDivElement>(null);

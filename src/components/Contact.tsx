@@ -91,10 +91,10 @@ export function Contact() {
               CURRÍCULO ↓
             </a>
           ) : null}
-          <a href={profile.linkedin} className="btn btn--signal magnetic" target="_blank" rel="noreferrer" data-cursor="OPEN">
+          <a href={profile.linkedin} className="btn btn--signal magnetic" target="_blank" rel="noreferrer" data-cursor="ABRIR">
             LINKEDIN ↗
           </a>
-          <a href={profile.github} className="btn btn--ghost magnetic" target="_blank" rel="noreferrer" data-cursor="SOURCE">
+          <a href={profile.github} className="btn btn--ghost magnetic" target="_blank" rel="noreferrer" data-cursor="CÓDIGO">
             GITHUB ↗
           </a>
         </div>
