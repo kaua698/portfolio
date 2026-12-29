@@ -35,7 +35,7 @@ export const capabilities = [
   { area: 'CORE', tech: 'JavaScript · HTML · CSS', text: 'A base: DOM, eventos, APIs e sites sem framework.', seen: 'CONSELHO DO DIA' },
   { area: 'BACK', tech: 'Node · Express · PostgreSQL', text: 'APIs REST com login JWT, histórico e CRUD. Firebase quando o projeto pede.', seen: 'PLANNIO' },
   { area: 'SOURCE', tech: 'Git · GitHub', text: 'Versionamento, README de verdade e histórico limpo.', seen: 'TODOS OS PROJETOS' },
-  { area: 'LEARNING', tech: 'GSAP · Python', text: 'Motion na web e ciência de dados nas aulas.', seen: 'ESTE PORTFÓLIO' },
+  { area: 'LEARNING', tech: 'Python', text: 'Ciência de dados nas aulas.', seen: 'AULAS DO SENAC' },
 ];
 
-export const marquee = ['REACT NATIVE', 'EXPO', 'TYPESCRIPT', 'REACT', 'NODE', 'EXPRESS', 'POSTGRESQL', 'FIREBASE', 'GSAP', 'GIT'];
+export const marquee = ['REACT NATIVE', 'EXPO', 'TYPESCRIPT', 'REACT', 'NODE', 'EXPRESS', 'POSTGRESQL', 'FIREBASE', 'PYTHON', 'GIT'];
