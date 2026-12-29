@@ -113,7 +113,7 @@ export function CaseDialog({ project, onOpen, onClose }: Props) {
         <div key={shown.id} className="case__panel" data-lenis-prevent>
           <div className="case__top container">
             <p className="case__status mono signal">FILE {shown.id} · ACESSO LIBERADO</p>
-            <button type="button" className="case__close mono" onClick={close} data-cursor="FECHAR" autoFocus>
+            <button type="button" className="case__close mono" onClick={close} autoFocus>
               FECHAR ✕
             </button>
           </div>
@@ -138,7 +138,6 @@ export function CaseDialog({ project, onOpen, onClose }: Props) {
                       className={`btn ${i ? 'btn--ghost' : 'btn--signal'}`}
                       target="_blank"
                       rel="noreferrer"
-                      data-cursor={l.label}
                     >
                       {l.label === 'SITE' ? 'ABRIR O SITE' : 'VER CÓDIGO'} ↗
                     </a>
@@ -180,7 +179,7 @@ export function CaseDialog({ project, onOpen, onClose }: Props) {
             </p>
           </div>
           {next ? (
-            <button type="button" className="case__next container" onClick={() => onOpen(next)} data-cursor="ABRIR">
+            <button type="button" className="case__next container" onClick={() => onOpen(next)}>
               <span className="mono signal">PRÓXIMO ARQUIVO · {next.id}</span>
               <span className="display">{next.name} →</span>
             </button>

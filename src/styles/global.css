@@ -706,7 +706,7 @@ body::before {
 }
 .log__item.is-next .log__year,
 .log__item.is-next .log__state {
-  color: var(--red);
+  color: var(--red-text);
 }
 .log__item.is-next::before {
   background: var(--red);

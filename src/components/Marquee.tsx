@@ -14,6 +14,8 @@ export function Marquee({ items }: Props) {
       const mm = gsap.matchMedia();
       mm.add(MOTION, () => {
         const loop = gsap.to('.marquee__track', { xPercent: -50, duration: 28, ease: 'none', repeat: -1, paused: true });
+        // Começa com voltas de sobra: ao inverter, a animação pararia ao chegar no tempo 0
+        loop.totalTime(28 * 100);
         let resetTimer: ReturnType<typeof setTimeout> | undefined;
         const st = ScrollTrigger.create({
           trigger: root.current,
