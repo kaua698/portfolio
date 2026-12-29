@@ -24,18 +24,18 @@ export const profile = {
 
 export const evolution = [
   { year: '2025', state: 'INITIALIZING', text: 'Início da formação em ADS no SENAC. Lógica, HTML, CSS e JavaScript.' },
-  { year: '2026', state: 'BUILDING', text: 'React, Node/Express e Firebase em projetos de equipe e próprios.' },
-  { year: '2026', state: 'SHIPPING', text: 'Plannio, HarvestPoint e SIGES-PIN na web; Vise e APPCLIMA no celular.' },
+  { year: '2026', state: 'BUILDING', text: 'React, Node/Express e TypeScript em projetos de equipe e próprios.' },
+  { year: '2026', state: 'SHIPPING', text: 'Plannio, HarvestPoint e SIGES-PIN na web; Vise e Nublo no celular.' },
   { year: 'NEXT', state: 'INTERNSHIP', text: 'Primeira experiência profissional em um time de produto.', next: true },
 ];
 
 export const capabilities = [
-  { area: 'MOBILE', tech: 'React Native · Expo · TypeScript', text: 'Apps com GPS, mapas, cache offline e animação.', seen: 'VISE · APPCLIMA' },
+  { area: 'MOBILE', tech: 'React Native · Expo · TypeScript', text: 'Apps com GPS, mapas, cache offline e animação.', seen: 'VISE · NUBLO' },
   { area: 'FRONT', tech: 'React · Vite · Tailwind', text: 'Interfaces de produto, dashboards e mapas.', seen: 'PLANNIO · HARVESTPOINT · SIGES-PIN' },
   { area: 'CORE', tech: 'JavaScript · HTML · CSS', text: 'A base: DOM, eventos, APIs e sites sem framework.', seen: 'CONSELHO DO DIA' },
-  { area: 'BACK', tech: 'Node · Express · PostgreSQL', text: 'APIs REST com login JWT, histórico e CRUD. Firebase quando o projeto pede.', seen: 'PLANNIO' },
-  { area: 'SOURCE', tech: 'Git · GitHub', text: 'Versionamento, README de verdade e histórico limpo.', seen: 'TODOS OS PROJETOS' },
+  { area: 'BACK', tech: 'Node · Express · PostgreSQL', text: 'APIs REST com login JWT, histórico e CRUD.', seen: 'PLANNIO' },
+  { area: 'TYPES', tech: 'TypeScript', text: 'Tipagem nas telas, nos dados e nas regras.', seen: 'HARVESTPOINT · SIGES-PIN · NUBLO' },
   { area: 'LEARNING', tech: 'Python', text: 'Ciência de dados nas aulas.', seen: 'AULAS DO SENAC' },
 ];
 
-export const marquee = ['REACT NATIVE', 'EXPO', 'TYPESCRIPT', 'REACT', 'NODE', 'EXPRESS', 'POSTGRESQL', 'FIREBASE', 'PYTHON', 'GIT'];
+export const marquee = ['REACT NATIVE', 'EXPO', 'TYPESCRIPT', 'REACT', 'NODE', 'EXPRESS', 'POSTGRESQL', 'PYTHON'];
